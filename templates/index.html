@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiverSense | Flood risk forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <p class="brand">RiverSense</p>
+      <h1>Will the river cross its danger mark tomorrow?</h1>
+      <p class="lede">Enter the last seven days of rain, river and soil readings. A Random Forest and an LSTM network each give their forecast, and the app combines them into one risk level.</p>
+    </div>
+    <svg class="waves" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path class="w1" d="M0 40 C 180 10 360 70 540 40 S 900 10 1080 40 S 1300 65 1440 40 V80 H0Z"/>
+      <path class="w2" d="M0 50 C 200 75 380 25 560 50 S 920 75 1100 50 S 1320 30 1440 50 V80 H0Z"/>
+    </svg>
+  </header>
+
+  <main class="wrap layout">
+    <section class="panel" aria-labelledby="in-h">
+      <h2 id="in-h">Last 7 days</h2>
+      <p class="hint">Pick a scenario to start, then change any number.</p>
+      <div class="presets" id="presets" role="group" aria-label="Scenarios"></div>
+      <div class="table-wrap"><table id="grid"></table></div>
+      <button id="run" class="run" type="button">Predict flood risk</button>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel result" id="result" aria-live="polite" aria-labelledby="out-h">
+      <h2 id="out-h" class="sr">Forecast</h2>
+      <p class="empty">Loading the models...</p>
+    </section>
+  </main>
+
+  <section class="wrap models" aria-labelledby="m-h">
+    <h2 id="m-h">How well do the models do?</h2>
+    <p class="hint" id="m-note"></p>
+    <div class="m-grid" id="m-grid"></div>
+    <div class="m-extra">
+      <div class="panel">
+        <h3>What the Random Forest looks at</h3>
+        <div id="importance"></div>
+      </div>
+      <div class="panel">
+        <h3>LSTM learning curve</h3>
+        <div class="chartbox small"><canvas id="loss"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <p>Mini project: flood prediction with Random Forest and LSTM. Trained on simulated daily data unless you add your own CSV. Not a substitute for official flood warnings.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
